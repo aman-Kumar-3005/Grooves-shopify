@@ -38,6 +38,15 @@
   assign media_width_mobile = '100vw'
   assign sizes = 'auto, (min-width: 750px) ' | append: media_width_desktop | append: ', ' | append: media_width_mobile
   assign widths = '240, 352, 832, 1200, 1600, 1920, 2560, 3840'
+  assign image_loading = 'lazy'
+  assign image_priority = 'auto'
+  if section.index != blank and section.index <= 2
+    assign image_loading = 'eager'
+  endif
+  if request.page_type == 'article' and block.id contains 'blog-post-image'
+    assign image_loading = 'eager'
+    assign image_priority = 'high'
+  endif
 %}
 
 {% capture image %}
@@ -51,7 +60,10 @@
         height: block_settings.image.height,
         class: 'image-block__image border-style',
         style: image_border_style,
-        sizes: sizes
+        sizes: sizes,
+        loading: image_loading,
+        fetchpriority: image_priority,
+        decoding: 'async'
     }}
   {%- else -%}
     <div class="placeholder-image border-style size-style" style="{{ image_border_style }}">

@@ -25,7 +25,10 @@
       assign page_image = all_products['grooves-alpha-200-with-anc'].featured_image
     endif
   endif
-  if request.page_type == 'index'
+  if request.page_type == 'blog' and blog.handle == 'news'
+    assign page_title = 'Audio & Charging Guides | Grooves Lifestyle'
+  endif
+  if request.page_type == 'index' or request.page_type == 'page' or request.page_type == 'blog'
     assign page_image = images['exec-b0b231fb-57c5-4325-99be-2f45d73f4ecb.png'] | default: page_image
   elsif request.page_type == 'article' and article.image != blank
     assign page_image = article.image
@@ -41,6 +44,13 @@
   endif
   if request.page_type == 'collection' and collection.handle == 'all'
     assign seo_description = 'Shop Grooves earbuds, headphones, neckbands and mobile charging adapters in India. Compare current prices, product specifications and available options.'
+  endif
+  if request.page_type == 'page' and page.handle == 'contact'
+    assign seo_description = 'Contact Grooves Lifestyle for product, order and warranty assistance. Email support@grooveslifestyle.com or call +91 9216921661.'
+  elsif request.page_type == 'page' and page.handle == 'about-grooves'
+    assign seo_description = 'Meet Grooves Lifestyle, an audio and charging accessories brand in India. Explore earbuds, headphones and neckbands, and find product guidance and support.'
+  elsif request.page_type == 'blog' and blog.handle == 'news'
+    assign seo_description = 'Explore Grooves audio and charging guides: Bluetooth pairing, earbud care, fit, battery figures and charger compatibility. Find practical checks and product help.'
   endif
   if seo_description == blank
     case request.page_type

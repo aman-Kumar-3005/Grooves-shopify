@@ -90,7 +90,6 @@
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
   assign seo_brand = 'Grooves Lifestyle'
-  assign seo_title_brand_check = page_title | downcase
   assign seo_description = page_description
   if request.page_type == 'index'
     assign seo_description = 'Shop Grooves wireless earbuds, headphones, neckbands and charging accessories in India. Compare models and find help on the official Grooves Lifestyle store.'

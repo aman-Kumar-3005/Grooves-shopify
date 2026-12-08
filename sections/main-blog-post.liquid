@@ -56,8 +56,23 @@
   </div>
 </div>
 
-<script type="application/ld+json">
-  {{ article | structured_data }}
+{% comment %}Use the actual edit time, retain the original publication time, and identify the editorial organization accurately.{% endcomment %}
+<script type="application/ld+json" id="grooves-article-schema">
+{
+  "@context":"https://schema.org",
+  "@type":"Article",
+  "@id":{{ canonical_url | append: '#article' | json }},
+  "mainEntityOfPage":{"@type":"WebPage","@id":{{ canonical_url | json }}},
+  "headline":{{ article.title | json }},
+  "description":{{ article.excerpt_or_content | strip_html | strip_newlines | truncate: 200 | json }},
+  "url":{{ canonical_url | json }},
+  "datePublished":{{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+  "dateModified":{{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+  "inLanguage":{{ request.locale.iso_code | json }},
+  "author":{"@type":"Organization","@id":{{ request.origin | append: '/#organization' | json }},"name":"Grooves Lifestyle","url":{{ request.origin | append: '/pages/about-grooves' | json }}},
+  "publisher":{"@id":{{ request.origin | append: '/#organization' | json }}}{% if article.image %},
+  "image":[{{ article.image | image_url: width: 1600 | prepend: 'https:' | json }}]{% endif %}
+}
 </script>
 
 {% stylesheet %}

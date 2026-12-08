@@ -276,5 +276,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <style>.grooves-term-list dt{font-weight:700;margin:16px 0 4px}.grooves-term-list dd{margin:0;max-width:80ch}</style>
 {% endif %}
+
+<script>
+/* Uppush owns this asynchronously inserted logo; preserve its actual intrinsic ratio and accessible name. */
+(()=>{const selector='img.up-modal-logo';const patch=root=>{if(root.nodeType!==1)return;const images=[...(root.matches(selector)?[root]:[]),...root.querySelectorAll(selector)];images.forEach(image=>{if(!image.hasAttribute('alt'))image.alt='Grooves Lifestyle';if(!image.hasAttribute('width'))image.setAttribute('width','1080');if(!image.hasAttribute('height'))image.setAttribute('height','380');});};const start=()=>{patch(document.body);new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(patch))).observe(document.body,{childList:true,subtree:true});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();})();
+</script>
   </body>
 </html>

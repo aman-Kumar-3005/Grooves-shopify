@@ -47,7 +47,7 @@
 {% when 'offers' %}Browse the products currently shown in the offers collection. Compare the live product page and chosen variant for current pricing and availability; the collection does not promise a fixed discount or a permanent offer.
 {% when 'power-bank' %}When choosing a power bank, compare capacity, output, input charging and the connections required by your devices. Products appear here only when listed in this collection; an empty collection does not indicate current availability.
 {% endcase %}{% endcapture %}{% assign grooves_collection_intro = grooves_collection_intro | strip %}
-{% if grooves_collection_intro != blank %}<div class="grooves-collection-guidance"><p>{{ grooves_collection_intro }}</p></div>{% endif %}
+{% if grooves_collection_intro != blank %}<section class="grooves-collection-guidance" aria-label="Quick answer"><p><strong>Quick answer:</strong> {{ grooves_collection_intro }}</p></section>{% endif %}
 
   <results-list
     class="section product-grid-container{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
@@ -140,7 +140,7 @@
 
 {% if grooves_collection_answers != blank %}
 {% assign grooves_faq_entries = grooves_collection_answers | split: '<h3' %}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":{{ canonical_url | append: '#faqs' | json }},"mainEntity":[{% for entry in grooves_faq_entries offset: 1 %}{% assign question_part = entry | split: '</h3>' | first | split: '>' | last | strip %}{% assign answer_part = entry | split: '</h3><p>' | last | split: '</p>' | first | strip %}{% unless forloop.first %},{% endunless %}{"@type":"Question","name":{{ question_part | json }},"acceptedAnswer":{"@type":"Answer","text":{{ answer_part | json }}}}{% endfor %}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":{{ canonical_url | append: '#faqs' | json }},"isPartOf":{"@id":{{ canonical_url | append: '#webpage' | json }}},"mainEntity":[{% for entry in grooves_faq_entries offset: 1 %}{% assign question_part = entry | split: '</h3>' | first | split: '>' | last | strip %}{% assign answer_part = entry | split: '</h3><p>' | last | split: '</p>' | first | strip %}{% unless forloop.first %},{% endunless %}{"@type":"Question","name":{{ question_part | json }},"acceptedAnswer":{"@type":"Answer","text":{{ answer_part | json }}}}{% endfor %}]}</script>
 {% endif %}
 {% schema %}
 {

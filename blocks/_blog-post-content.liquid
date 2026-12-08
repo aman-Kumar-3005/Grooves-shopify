@@ -9,12 +9,27 @@
     {% endif %}
   "
 >
+  {% if article.excerpt != blank %}
+    <section class="gr-key-takeaways" aria-labelledby="gr-takeaways-{{ article.id }}">
+      <h2 id="gr-takeaways-{{ article.id }}">Key takeaways</h2>
+      <p>{{ article.excerpt | strip_html | strip }}</p>
+    </section>
+  {% endif %}
+  <p class="gr-article-dates">Published <time datetime="{{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' }}">{{ article.published_at | date: '%d %B %Y' }}</time> · Last updated <time datetime="{{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%:z' }}">{{ article.updated_at | date: '%d %B %Y' }}</time></p>
+{% comment %}Article body images are below the featured cover. Preserve their markup and infer missing dimensions only from the actual Shopify image object.{% endcomment %}
+{% assign article_image_parts = article.content | split: '<img' %}
+{% capture article_body_with_dimensions %}{{ article_image_parts.first }}{% for image_part in article_image_parts offset: 1 %}{% assign image_markup = image_part | split: '>' | first %}{% assign image_remainder = image_part | remove_first: image_markup %}{% assign image_src = image_markup | split: 'src="' | last | split: '"' | first %}{% assign image_filename = image_src | split: '?' | first | split: '/' | last %}{% assign inline_image = images[image_filename] %}<img{{ image_markup }}{% unless image_markup contains 'loading=' %} loading="lazy"{% endunless %}{% if inline_image != blank %}{% if image_markup contains 'width="' %}{% assign output_image_width = image_markup | split: 'width="' | last | split: '"' | first | plus: 0 %}{% else %}{% assign output_image_width = inline_image.width %} width="{{ output_image_width }}"{% endif %}{% unless image_markup contains 'height="' %} height="{{ inline_image.height | times: output_image_width | divided_by: inline_image.width }}"{% endunless %}{% endif %}{{ image_remainder }}{% endfor %}{% endcapture %}
   <rte-formatter>
-    {{ article.content }}
+    {{ article_body_with_dimensions }}
   </rte-formatter>
 </div>
 
 {% stylesheet %}
+  .gr-key-takeaways{padding:18px 20px;margin:0 0 20px;border:1px solid #d8e4ef;border-left:4px solid #2287bd;border-radius:12px;background:#f3f8fc;color:#17243d}
+  .gr-key-takeaways h2{margin:0 0 8px;font-size:20px;line-height:1.3}
+  .gr-key-takeaways p{margin:0;line-height:1.65}
+  .gr-article-dates{font-size:14px;line-height:1.6;margin:0 0 24px;overflow-wrap:anywhere}
+
   .blog-post-content {
     max-width: var(--normal-content-width);
     margin: 0 auto;

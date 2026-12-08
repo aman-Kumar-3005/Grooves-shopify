@@ -27,7 +27,7 @@
 
 
     <link rel="alternate" type="application/atom+xml" title="Grooves Lifestyle Guides" href="{{ request.origin }}/blogs/news.atom">
-    <link rel="alternate" type="text/plain" title="Grooves Lifestyle AI reference" href="{{ request.origin }}/llms.txt">
+    <link rel="alternate" type="text/plain" title="Grooves Lifestyle AI reference" href="{{ request.origin }}/brand-reference.txt">
     {% comment %}Use the rendered first picture so preloads stay aligned with theme-editor image changes.{% endcomment %}
     {% if request.page_type == 'index' and content_for_layout contains 'tr-hero-slider' %}
       {% assign hero_pictures = content_for_layout | split: '<picture>' %}

@@ -1,0 +1,35 @@
+{% comment %}Preserve Shopify's dynamic defaults, including private paths and crawl-trap rules.{% endcomment %}
+{% for group in robots.default_groups %}
+{{ group.user_agent }}
+{% for rule in group.rules %}
+{{ rule }}
+{% endfor %}
+{% if group.sitemap != blank %}
+{{ group.sitemap }}
+{% endif %}
+{% endfor %}
+
+# Explicit search and AI crawler access; private routes stay blocked.
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: OAI-SearchBot
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Bingbot
+Allow: /
+{% for group in robots.default_groups %}{% if group.user_agent.value == '*' %}{% for rule in group.rules %}
+{{ rule }}
+{% endfor %}{% endif %}{% endfor %}
+Disallow: /admin
+Disallow: /account
+Disallow: /cart
+Disallow: /checkout
+Disallow: /checkouts/
+Disallow: /orders
+Disallow: /*/account
+Disallow: /*/cart
+Disallow: /*/checkout
+Disallow: /*/checkouts/
+Disallow: /*/orders
+Sitemap: {{ request.origin }}/sitemap.xml

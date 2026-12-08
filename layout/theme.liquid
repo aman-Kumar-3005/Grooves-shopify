@@ -21,10 +21,31 @@
 
     {%- render 'meta-tags' -%}
     {% comment %}Permit large search previews for public storefront content without overriding indexing directives.{% endcomment %}
-    {% if request.page_type == 'index' or request.page_type == 'product' or request.page_type == 'collection' or request.page_type == 'page' or request.page_type == 'blog' or request.page_type == 'article' %}
-      <meta name="robots" content="max-image-preview:large">
+    {% if request.page_type == 'index' or request.page_type == 'product' or request.page_type == 'collection' or request.page_type == 'page' or request.page_type == 'blog' or request.page_type == 'article' or request.page_type == 'policy' %}
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     {% endif %}
 
+
+    <link rel="alternate" type="application/atom+xml" title="Grooves Lifestyle Guides" href="{{ request.origin }}/blogs/news.atom">
+    <link rel="alternate" type="text/plain" title="Grooves Lifestyle AI reference" href="{{ request.origin }}/llms.txt">
+    {% comment %}Use the rendered first picture so preloads stay aligned with theme-editor image changes.{% endcomment %}
+    {% if request.page_type == 'index' and content_for_layout contains 'tr-hero-slider' %}
+      {% assign hero_pictures = content_for_layout | split: '<picture>' %}
+      {% assign hero_picture = hero_pictures[1] | split: '</picture>' | first %}
+      {% assign hero_image = hero_picture | split: '<img' | last | split: '>' | first %}
+      {% assign hero_src = hero_image | split: 'src="' | last | split: '"' | first | replace: '&amp;', '&' %}
+      {% assign hero_srcset = hero_image | split: 'srcset="' | last | split: '"' | first | replace: '&amp;', '&' %}
+      {% if hero_picture contains '<source' %}
+        {% assign hero_sources = hero_picture | split: '<source' %}
+        {% assign hero_mobile = hero_sources[1] | split: '>' | first %}
+        {% assign hero_mobile_srcset = hero_mobile | split: 'srcset="' | last | split: '"' | first | replace: '&amp;', '&' %}
+        {% assign hero_mobile_src = hero_mobile_srcset | split: ' ' | first %}
+        <link rel="preload" as="image" media="(max-width: 768px)" href="{{ hero_mobile_src | escape }}" imagesrcset="{{ hero_mobile_srcset | escape }}" imagesizes="100vw" fetchpriority="high">
+      {% endif %}
+      {% if hero_src != blank %}<link rel="preload" as="image" {% if hero_picture contains '<source' %}media="(min-width: 769px)"{% endif %} href="{{ hero_src | escape }}" imagesrcset="{{ hero_srcset | escape }}" imagesizes="100vw" fetchpriority="high">{% endif %}
+    {% elsif request.page_type == 'article' and article.image %}
+      <link rel="preload" as="image" href="{{ article.image | image_url: width: 3840 }}" imagesrcset="{{ article.image | image_url: width: 240 }} 240w, {{ article.image | image_url: width: 352 }} 352w, {{ article.image | image_url: width: 832 }} 832w, {{ article.image | image_url: width: 1200 }} 1200w, {{ article.image | image_url: width: 1600 }} 1600w, {{ article.image | image_url: width: 1920 }} 1920w, {{ article.image | image_url: width: 2560 }} 2560w, {{ article.image | image_url: width: 3840 }} 3840w" imagesizes="100vw" fetchpriority="high">
+    {% endif %}
     {%- render 'stylesheets' -%}
     {%- render 'card-hover-effect-styles' -%}
     {%- render 'fonts' -%}

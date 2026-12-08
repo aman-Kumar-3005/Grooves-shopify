@@ -257,3 +257,18 @@
   ]
 }
 </script>
+
+{% if request.page_type == 'article' %}
+{% comment %}Use the actual edit time, retain the original publication time, and identify the editorial organization accurately.{% endcomment %}
+{% comment %}Only mark up question/answer pairs that already appear in the visible article.{% endcomment %}
+{% assign faq_count = 0 %}
+{% assign faq_sections = article.content | split: '<h3' %}
+{% capture faq_entities %}{% for faq_section in faq_sections offset: 1 %}{% assign faq_heading = faq_section | split: '</h3>' | first | prepend: '<h3' | strip_html | strip %}{% if faq_heading contains '?' %}{% assign faq_body = faq_section | split: '</h3>' | last | split: '<h' | first %}{% assign faq_paragraphs = faq_body | split: '<p' %}{% if faq_paragraphs.size > 1 %}{% assign faq_answer = faq_paragraphs[1] | split: '</p>' | first | prepend: '<p' | strip_html | strip %}{% if faq_answer != blank %}{% unless faq_count == 0 %},{% endunless %}{"@type":"Question","name":{{ faq_heading | json }},"acceptedAnswer":{"@type":"Answer","text":{{ faq_answer | json }}}}{% assign faq_count = faq_count | plus: 1 %}{% endif %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+<script type="application/ld+json" id="grooves-article-schema">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"BlogPosting","@id":{{ canonical_url | append: '#article' | json }},"mainEntityOfPage":{"@id":{{ canonical_url | append: '#webpage' | json }}},"headline":{{ article.title | json }},"description":{{ article.excerpt_or_content | strip_html | strip_newlines | truncate: 200 | json }},"url":{{ canonical_url | json }},"datePublished":{{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},"dateModified":{{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},"inLanguage":{{ request.locale.iso_code | json }},"author":{"@id":{{ request.origin | append: '/#organization' | json }}},"publisher":{"@id":{{ request.origin | append: '/#organization' | json }}},"image":{"@id":{{ canonical_url | append: '#primaryimage' | json }}}}
+  {% if faq_count > 0 %},{"@type":"FAQPage","@id":{{ canonical_url | append: '#faq' | json }},"isPartOf":{"@id":{{ canonical_url | append: '#webpage' | json }}},"mainEntity":[{{ faq_entities }}]}{% endif %}
+]}
+</script>
+
+{% endif %}

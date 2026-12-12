@@ -24,7 +24,7 @@
     {% endif %}
 
     {% capture heading_text %}
-      <h1 class="h3" style="text-transform: none;">{{ heading_text }}</h1>
+      <h1 style="font: inherit; letter-spacing: inherit; text-transform: none; margin: 0;">{{ heading_text }}</h1>
     {% endcapture %}
 
     {% content_for 'block', id: 'heading', type: '_heading', text: heading_text %}

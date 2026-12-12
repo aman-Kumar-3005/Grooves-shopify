@@ -17,6 +17,8 @@ User-agent: GPTBot
 User-agent: PerplexityBot
 User-agent: ClaudeBot
 User-agent: Bingbot
+# Public theme assets must remain crawlable despite private cart route rules.
+Allow: /cdn/shop/
 Allow: /
 {% for group in robots.default_groups %}{% if group.user_agent.value == '*' %}{% for rule in group.rules %}
 {{ rule }}

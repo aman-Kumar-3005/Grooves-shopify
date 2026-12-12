@@ -15,9 +15,9 @@
         "slide_HhtEiN": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/exec-b0b231fb-57c5-4325-99be-2f45d73f4ecb.png",
+            "image": "shopify://shop_images/grooves-day-desktop.webp",
             "image_url": "https://cdn.shopify.com/s/files/1/0666/4870/3294/files/WEB_Hompage_SwIRL_Powerwebp.webp?v=1789044187",
-            "mobile_image": "shopify://shop_images/exec-110f9c98-8b9a-42a9-892c-db276496cb2e.png",
+            "mobile_image": "shopify://shop_images/grooves-day-mobile.webp",
             "mobile_image_url": "",
             "button_link": "/collections/earbuds",
             "show_text_overlay": false,
@@ -30,9 +30,9 @@
         "slide_eabjGj": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/exec-553fa35c-04ac-44bc-8573-0c076ad3d977.png",
+            "image": "shopify://shop_images/grooves-play-desktop.webp",
             "image_url": "",
-            "mobile_image": "shopify://shop_images/exec-cc74a8a3-df19-4ea9-8b53-58f3d9242c20.png",
+            "mobile_image": "shopify://shop_images/grooves-play-mobile.webp",
             "mobile_image_url": "",
             "button_link": "shopify://collections/all",
             "show_text_overlay": true,
@@ -45,9 +45,9 @@
         "slide_swirl": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/exec-0a8ca8cc-0273-4270-9911-598b454deb03.png",
+            "image": "shopify://shop_images/grooves-moment-desktop.webp",
             "image_url": "https://cdn.shopify.com/s/files/1/0607/9401/1781/files/ChatGPT_Image_Sep_23_2026_04_25_44_AM.png?v=1790117888https://cdn.shopify.com/s/files/1/0607/9401/1781/files/product678e73fca9c29.webp?v=1790163446&width=72https://cdn.shopify.com/s/files/1/0607/9401/1781/files/product678e73fca9c29.webp?v=1790163446&width=720",
-            "mobile_image": "shopify://shop_images/exec-3f8dee30-578b-496e-adba-d23b9e3ea2f2.png",
+            "mobile_image": "shopify://shop_images/grooves-moment-mobile.webp",
             "mobile_image_url": "https://cdn.shopify.com/s/files/1/0607/9401/1781/files/exec-8e4291f6-bb4c-4018-82bb-da9abb74d1cd.png?v=1794833364",
             "button_link": "shopify://collections/all",
             "show_text_overlay": true,
@@ -60,9 +60,9 @@
         "slide_bold": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/exec-37438945-701a-4f2e-b51b-4d1ee1b7cb33.png",
+            "image": "shopify://shop_images/grooves-playlist-desktop.webp",
             "image_url": "https://cdn.shopify.com/s/files/1/0607/9401/1781/files/ChatGPT_Image_Sep_23_2026_04_26_53_AM.png?v=1790117887",
-            "mobile_image": "shopify://shop_images/exec-9e60efd2-c591-4a96-af85-9c102000edbf.png",
+            "mobile_image": "shopify://shop_images/grooves-playlist-mobile.webp",
             "mobile_image_url": "",
             "button_link": "shopify://collections/all",
             "show_text_overlay": false,

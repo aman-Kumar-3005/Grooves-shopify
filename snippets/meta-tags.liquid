@@ -29,13 +29,13 @@
     assign page_title = 'Audio & Charging Guides | Grooves Lifestyle'
   endif
   if request.page_type == 'index' or request.page_type == 'page' or request.page_type == 'blog'
-    assign page_image = images['exec-b0b231fb-57c5-4325-99be-2f45d73f4ecb.png'] | default: page_image
+    assign page_image = images['grooves-day-desktop.webp'] | default: page_image
   elsif request.page_type == 'article' and article.image != blank
     assign page_image = article.image
   endif
   assign social_image = page_image
   if social_image == blank or social_image.width < 1200 or social_image.height < 675
-    assign social_image = images['exec-b0b231fb-57c5-4325-99be-2f45d73f4ecb.png'] | default: page_image
+    assign social_image = images['grooves-day-desktop.webp'] | default: page_image
   endif
   assign social_image_url = social_image | image_url: width: 1200, height: 675, crop: 'center' | prepend: 'https:'
   assign schema_image_id = canonical_url | append: '#primaryimage'

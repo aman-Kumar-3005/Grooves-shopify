@@ -12,21 +12,6 @@
     "hero_slider": {
       "type": "tr-hero-banner",
       "blocks": {
-        "slide_HhtEiN": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/grooves-day-desktop.webp",
-            "image_url": "https://cdn.shopify.com/s/files/1/0666/4870/3294/files/WEB_Hompage_SwIRL_Powerwebp.webp?v=1789044187",
-            "mobile_image": "shopify://shop_images/grooves-day-mobile.webp",
-            "mobile_image_url": "",
-            "button_link": "/collections/earbuds",
-            "show_text_overlay": false,
-            "badge_text": "",
-            "heading": "",
-            "subheading": "",
-            "button_label": ""
-          }
-        },
         "slide_eabjGj": {
           "type": "slide",
           "settings": {
@@ -59,6 +44,7 @@
         },
         "slide_bold": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/grooves-playlist-desktop.webp",
             "image_url": "https://cdn.shopify.com/s/files/1/0607/9401/1781/files/ChatGPT_Image_Sep_23_2026_04_26_53_AM.png?v=1790117887",
@@ -74,7 +60,6 @@
         }
       },
       "block_order": [
-        "slide_HhtEiN",
         "slide_eabjGj",
         "slide_swirl",
         "slide_bold"

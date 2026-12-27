@@ -362,12 +362,12 @@
         }
       },
       "custom_css": [
-        ".collection-wrapper{padding-block:12px 32px!important}",
-        ".facets,.facets-controls-wrapper,.facets__form-wrapper,.facets-mobile-wrapper{background:#fff!important;color:#17243d!important;border-radius:12px;box-shadow:none}",
-        ".facets *{color:#17243d!important}",
-        ".grooves-collection-guidance{padding-block:8px!important}",
-        ".grooves-collection-guidance p{margin:8px 0!important}",
-        ".product-grid{gap:16px!important}"
+        ".collection-wrapper {padding-block: 12px 32px !important;}",
+        ".facets,.facets-controls-wrapper,.facets__form-wrapper,.facets-mobile-wrapper {background: #fff !important; color: #17243d !important; border-radius: 12px; box-shadow: none;}",
+        ".facets * {color: #17243d !important;}",
+        ".grooves-collection-guidance {padding-block: 8px !important;}",
+        ".grooves-collection-guidance p {margin: 8px 0 !important;}",
+        ".product-grid {gap: 16px !important;}"
       ],
       "settings": {
         "layout_type": "grid",
@@ -701,6 +701,17 @@
         "policy_5_icon": "🔒",
         "policy_5_text": "100% Secure Checkout"
       }
+    },
+    "custom_liquid_A8hrem": {
+      "type": "custom-liquid",
+      "name": "t:names.custom_liquid",
+      "settings": {
+        "custom_liquid": "{% capture buying_copy %}{% case collection.handle %}\n{% when 'earbuds' %}{{ collection.description }}\n{% when 'headphones' %}<p>Compare Grooves Bluetooth headphones for music, work and everyday listening. Check the listed fit, controls, connection options and charging details for each model. When comparing wireless headphones, separate playback time per charge from any other battery figure. Confirm the microphone and device compatibility you need before buying. A product name containing “Metal” does not by itself confirm which parts use metal; read the exact construction details or ask support.</p>\n{% when 'neck-band' %}<p>Explore Grooves Bluetooth neckbands and compare the current neck band models by fit, controls and charging connection. A neckband and true wireless earbuds have different storage and wearing styles, so choose the format that suits your routine. Check the exact model for microphone features, playback time, charging requirements and water-resistance claims. Current prices, variants and availability are shown on each product page.</p>\n{% when 'adaptor' %}<p>Compare Grooves charging adapters by the output and charging protocol stated on each listing. For a USB-C PD charger or SuperVOOC charger, check your phone, laptop and cable requirements before choosing. The wattage printed on an adapter is its stated output capability; your device and cable help determine the charging rate. Confirm the supported voltage, port and protocol for the exact product rather than assuming that every fast charger works the same way.</p>\n{% when 'accessories' %}<p>Browse Grooves mobile accessories and check the connector, fit and device compatibility listed for each item. Choose an accessory for the job you need, such as charging or everyday audio, then compare its specifications with your device. Open each listing for the included items, available options and current price. If compatibility is unclear, contact support with the exact device and accessory model before buying.</p>\n{% when 'combo' %}<p>Compare Grooves audio and charging combos by the individual items named in each listing. Check that every included product meets your needs: earbuds, chargers and cables can have separate compatibility and charging requirements. Compare the complete bundle contents and current price before choosing. A feature stated for one component does not automatically apply to the other items in the combo.</p>\n{% when 'offers' %}<p>Explore the current Grooves offers across audio products and charging accessories. Compare wireless earbuds, headphones and other listed items by their exact specifications and current selling price. Check the selected variant and availability on the product page before ordering. Any displayed offer applies to the listed product and terms; do not assume that every model has the same features or discount.</p>\n{% when 'power-bank' %}<p>When choosing a power bank, compare the listed capacity, output ports, supported charging protocols and device requirements. Capacity alone does not establish the charging speed or number of full device charges. Check current product availability below and confirm the exact specifications before buying.</p>\n{% endcase %}{% endcapture %}\n{% assign buying_copy_clean = buying_copy | strip %}\n{% if buying_copy_clean != blank %}<section aria-labelledby=\"grooves-collection-guide\" style=\"max-width:1100px;margin:24px auto;padding:0 20px 24px;line-height:1.7;overflow-wrap:anywhere\"><h2 id=\"grooves-collection-guide\" style=\"font-size:clamp(22px,3vw,30px);margin:0 0 12px\">Before you choose {{ collection.title | escape }}</h2>{{ buying_copy }}<p><a href=\"{{ routes.root_url }}blogs/news\">Read Grooves audio and charging guides</a> for practical setup and buying help.</p></section>{% endif %}",
+        "background_color": "",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     }
   },
   "order": [
@@ -714,6 +725,7 @@
     "shogun-optimizer",
     "shoppabl_videos_EqdcLF",
     "marque_sec_DxwKEC",
-    "tr_support_policies_ym7M4e"
+    "tr_support_policies_ym7M4e",
+    "custom_liquid_A8hrem"
   ]
 }
